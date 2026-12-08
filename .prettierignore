@@ -13,3 +13,4 @@ _scripts/*
 
 # Legacy Jekyll config contains pre-existing Prettier formatting deviations.
 _config.yml
+backup_posts/**
