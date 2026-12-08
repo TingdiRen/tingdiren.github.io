@@ -9,14 +9,7 @@ ninja.data = [{
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-blog",
-          title: "blog",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/blog/";
-          },
-        },{id: "nav-publications",
+  },{id: "nav-publications",
           title: "Publications",
           description: "Working papers and publications.",
           section: "Navigation",
@@ -30,18 +23,7 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/news/";
           },
-        },{id: "post-from-fairness-to-functions-schur-concavity-and-the-principle-of-transfers",
-        
-          title: "From Fairness to Functions: Schur-Concavity and the Principle of Transfers",
-        
-        description: "An introduction to Schur-concavity, bridging the gap between the intuitive Pigou-Dalton principle of transfers and the formal mathematics of inequality measurement in welfare economics.",
-        section: "Posts",
-        handler: () => {
-          
-            window.location.href = "/blog/2025/Schur/";
-          
-        },
-      },{id: "news-passed-the-ph-d-qualifying-examination",
+        },{id: "news-passed-the-ph-d-qualifying-examination",
           title: 'Passed the Ph.D. qualifying examination! 🎉',
           description: "",
           section: "News",},{id: "news-i-presented-the-design-of-an-optimal-insurance-contract-a-lipschitz-neural-network-approach-at-ime-2025-in-tartu-estonia",
@@ -95,13 +77,6 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("https://www.researchgate.net/profile/Tingdi-Ren/", "_blank");
-        },
-      },{
-        id: 'social-rss',
-        title: 'RSS Feed',
-        section: 'Socials',
-        handler: () => {
-          window.open("/feed.xml", "_blank");
         },
       },{
         id: 'social-scholar',
