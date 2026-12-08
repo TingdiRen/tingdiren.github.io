@@ -403,9 +403,53 @@ ul.task-list input[type="checkbox"] {
   flex-direction: row-reverse;
 }
 
+// Research interests sit under the introduction, beside the photo; on phones they follow the photo.
+.about-header .about-interests {
+  order: 2;
+  flex: 1 1 100%;
+  min-width: 0;
+
+  h2 {
+    margin-top: 0.5rem;
+  }
+
+  ul {
+    margin-bottom: 0;
+  }
+}
+
 @media (min-width: 576px) {
-  .about-header .profile {
-    width: 15rem;
+  .about-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+
+    .about-heading,
+    .about-interests {
+      grid-column: 1;
+    }
+
+    .about-interests {
+      grid-row: 2;
+    }
+
+    .profile {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: 15rem;
+    }
+  }
+
+  .about-header--photo-left {
+    grid-template-columns: 15rem minmax(0, 1fr);
+
+    .about-heading,
+    .about-interests {
+      grid-column: 2;
+    }
+
+    .profile {
+      grid-column: 1;
+    }
   }
 }
 
@@ -1606,5 +1650,190 @@ figure.cover {
   /* mouse over link */
   a.cover-link:hover {
     color: #23212d !important;
+  }
+}
+
+// Home page hierarchy: the brand colour marks only what matters (paper status, hover),
+// running-text links take the text colour with a tinted underline.
+
+.about-page {
+  .about-heading .desc a,
+  .about-intro a,
+  article p a,
+  article li a,
+  .news a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, var(--global-theme-color) 55%, transparent);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .about-heading .desc {
+    color: var(--global-text-color-light);
+  }
+
+  .about-heading .desc a {
+    text-decoration-color: transparent;
+  }
+}
+
+.working-papers {
+  margin-bottom: 2rem;
+
+  .wp {
+    margin-bottom: 1.25rem;
+  }
+
+  .wp-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    a {
+      color: var(--global-text-color);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
+  .wp-authors {
+    margin-top: 0.2rem;
+    color: var(--global-text-color-light);
+
+    strong {
+      color: var(--global-text-color);
+      font-weight: 600;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--global-theme-color);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .wp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+  }
+
+  .wp-status {
+    padding: 0.1rem 0.5rem;
+    border-radius: 3px;
+    background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+    color: var(--global-theme-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .wp-link {
+    padding: 0 0.45rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+    color: var(--global-text-color-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--global-theme-color);
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  .wp-note {
+    margin: 0;
+    color: var(--global-text-color-light);
+    font-size: 0.8125rem;
+  }
+}
+
+// Publications page: same hierarchy as the home page. Titles dark, authors grey with your name
+// in bold, the paper status (bib note) in the brand colour, venue badges and buttons neutral.
+
+.publications {
+  h2.pub-group {
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  h2.pub-group:first-child {
+    margin-top: 0;
+  }
+
+  ol.bibliography li {
+    .abbr abbr {
+      border: 1px solid var(--global-divider-color);
+      background-color: transparent;
+      color: var(--global-text-color-light) !important;
+
+      a {
+        color: inherit;
+      }
+    }
+
+    .title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+
+    .author {
+      color: var(--global-text-color-light);
+
+      a {
+        border-bottom: none;
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+          color: var(--global-theme-color);
+          text-decoration: underline;
+        }
+      }
+
+      > em {
+        border-bottom: none;
+        color: var(--global-text-color);
+        font-weight: 600;
+      }
+    }
+
+    .periodical {
+      color: var(--global-text-color-light);
+    }
+
+    .periodical ~ .periodical {
+      color: var(--global-theme-color);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .links a.btn {
+      border-color: var(--global-divider-color);
+      color: var(--global-text-color-light);
+
+      &:hover {
+        border-color: var(--global-theme-color);
+        color: var(--global-theme-color);
+      }
+    }
   }
 }

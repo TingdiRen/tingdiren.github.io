@@ -1,0 +1,57 @@
+{% assign zh = false %}
+{% if include.lang == 'zh' %}
+  {% assign zh = true %}
+{% endif %}
+<div class="working-papers">
+  {% for paper in site.data.working_papers %}
+    <div class="wp">
+      <div class="wp-title">
+        {% if paper.url %}
+          <a href="{{ paper.url }}">{{ paper.title }}</a>
+        {% else %}
+          {{ paper.title }}
+        {% endif %}
+      </div>
+      <div class="wp-authors">
+        {%- for author in paper.authors -%}
+          {%- unless forloop.first -%}
+            {%- if zh -%}
+              、
+            {%- elsif forloop.length > 2 -%}
+              ,{{ ' ' }}
+            {%- else -%}
+              {{ ' ' }}
+            {%- endif -%}
+            {%- if forloop.last and zh == false -%}and{{ ' ' }}{%- endif -%}
+          {%- endunless -%}
+          {%- if author.name == 'Tingdi Ren' -%}
+            <strong>{{ author.name }}</strong>
+          {%- elsif author.url -%}
+            <a href="{{ author.url }}">{{ author.name }}</a>
+          {%- else -%}
+            {{ author.name }}
+          {%- endif -%}
+          {%- if author.corresponding -%}
+            <sup>*</sup>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {% if paper.status or paper.links %}
+        <div class="wp-meta">
+          {% if paper.status %}
+            <span class="wp-status">
+              {%- if zh %}{{ paper.status.zh }}{% else %}{{ paper.status.en }}{% endif -%}
+            </span>
+          {% endif %}
+          {% for link in paper.links %}
+            <a class="wp-link" href="{{ link.url }}">{{ link.name }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+  <p class="wp-note">
+    <sup>*</sup>
+    {%- if zh %}通讯作者{% else %}Corresponding author{% endif %}
+  </p>
+</div>

@@ -13,5 +13,9 @@ nav_order: 2
 {% include bib_search.liquid %}
 
 <div class="publications">
-  {% bibliography %}
+  <h2 class="pub-group">Working Papers</h2>
+  {% bibliography --group_by none --query @unpublished %}
+
+  <h2 class="pub-group">Earlier Work (Computer Vision)</h2>
+  {% bibliography --group_by none --query @article %}
 </div>

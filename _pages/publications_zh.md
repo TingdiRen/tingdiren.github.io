@@ -12,5 +12,9 @@ nav: false
 {% include bib_search.liquid %}
 
 <div class="publications">
-  {% bibliography %}
+  <h2 class="pub-group">工作论文</h2>
+  {% bibliography --group_by none --query @unpublished %}
+
+  <h2 class="pub-group">早期工作（计算机视觉）</h2>
+  {% bibliography --group_by none --query @article %}
 </div>

@@ -1,0 +1,38 @@
+# Working papers shown on the home page (EN and ZH), in this order.
+# authors: name, optional url, corresponding: true marks the corresponding author (*).
+
+- title: "AI for Incentive-Compatible Insurance Design: Learning Optimal Indemnity with Lipschitz Networks"
+  url: https://ssrn.com/abstract=5932875
+  authors:
+    - name: Yichun Chi
+      url: https://scholar.google.com/citations?user=EX1oHyEAAAAJ
+    - name: Tingdi Ren
+      corresponding: true
+    - name: Jinggong Zhang
+      url: https://scholar.google.com/citations?user=j7ZUEgEAAAAJ
+  status:
+    en: Major Revision at <em>Management Science</em>
+    zh: <em>Management Science</em> 大修中
+  links:
+    - name: SSRN
+      url: https://ssrn.com/abstract=5932875
+
+- title: Optimal Insurance Under Disappointment Theory Without Prior Expectation
+  url: https://ssrn.com/abstract=7537720
+  authors:
+    - name: Yichun Chi
+      url: https://scholar.google.com/citations?user=EX1oHyEAAAAJ
+    - name: Wenjun Jiang
+      url: https://profiles.ucalgary.ca/wenjun-jiang
+      corresponding: true
+    - name: Tingdi Ren
+  links:
+    - name: SSRN
+      url: https://ssrn.com/abstract=7537720
+
+- title: Concordance Order and Unbounded Supermodular Expectations
+  authors:
+    - name: Tingdi Ren
+      corresponding: true
+    - name: Yuzheng Wang
+      url: https://scholar.google.com/citations?user=vS5LZ9YAAAAJ

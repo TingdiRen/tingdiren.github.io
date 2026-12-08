@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="post">
+<div class="post about-page">
   <header class="post-header{% if page.profile %} about-header{% if page.profile.align == 'left' %} about-header--photo-left{% endif %}{% endif %}">
     <div class="about-heading">
       <h1 class="post-title">
@@ -17,6 +17,9 @@ layout: default
         <div class="about-intro">{{ page.intro | markdownify }}</div>
       {% endif %}
     </div>
+    {% if page.interests %}
+      <div class="about-interests">{{ page.interests | markdownify }}</div>
+    {% endif %}
     {% if page.profile.image %}
       <div class="profile">
         {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
